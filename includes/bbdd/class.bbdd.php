@@ -6,9 +6,9 @@
         private mysqli $conexion;
 
         private string $host     = '127.0.0.1';
-        private string $usuario  = 'lanzarote';
-        private string $password = 'Lanzarote8+';
-        public  static string $baseDatos = 'lanzarote';
+        private string $usuario  = 'krizzy';
+        private string $password = '2509';
+        public  static string $baseDatos = 'gestion_usuarios';
 
         private function __construct()
         {

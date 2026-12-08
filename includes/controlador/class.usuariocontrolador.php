@@ -80,15 +80,92 @@ class UsuarioControlador
     }
     static function modi()
     {
+        define("OPERACION", 'Modificación');
+        $usuario = new Usuario();
         
+
+        self::inicializar_elementos();
+
+        $exito = false;
+        $boton_enviar = true;
+
+        if(Campo::val('paso') == '1') 
+        {
+            if(!Formulario::validacion())
+            {
+                $datos_modificar = array();
+                $datos_modificar['nombre']           = Campo::val('nombre');
+                $datos_modificar['apellido1']        = Campo::val('apellido1');
+                $datos_modificar['apellido2']        = Campo::val('apellido2');
+                $datos_modificar['fecha_nacimiento'] = Campo::val('fecha_nacimiento');
+                $datos_modificar['email']            = Campo::val('email');
+                $exito = true;
+                $boton_enviar = false;              
+                $usuario->modificar($datos_modificar, Campo::val('id'));
+                Formulario::disabled(" disabled=\"disabled\" ");
+            }
+        } else {
+            $registro = $usuario->recuperar(Campo::val('id'));
+            Formulario::sincro__form_bbdd($registro);
+        }
+
+        Campo::val('paso', 1);
+
+        return Formulario::pintar('/usuarios/'.Campo::val('oper').'/'.Campo::val('id'), $boton_enviar, $exito);
     }
     static function baja()
     {
+        define("OPERACION", 'Baja');
+        $usuario = new Usuario();
+        self::inicializar_elementos();
         
+        if (Campo::val('paso') == '1')
+        {
+            $usuario->eliminar(Campo::val('id'));
+            ob_clean();
+            header('Location: /usuarios/listado/0');
+            exit;
+        }
+
+        $registro = $usuario->recuperar(Campo::val('id'));
+        Formulario::sincro__form_bbdd($registro);
+        Formulario::disabled(' disabled="disabled" ');
+
+        Campo::val('paso', 1);
+        return Formulario::pintar('/usuarios/baja/'.Campo::val('id'), true);
     }
+    
     static function alta()
     {
+        define("OPERACION", 'Alta');
+        $usuario = new Usuario();
         
+
+        self::inicializar_elementos();
+
+        $exito = false;
+        $boton_enviar = true;
+
+        if(Campo::val('paso') == '1') 
+        {
+            if(!Formulario::validacion())
+            {
+                $datos_alta = array();
+                $datos_alta['nombre']           = Campo::val('nombre');
+                $datos_alta['apellido1']        = Campo::val('apellido1');
+                $datos_alta['apellido2']        = Campo::val('apellido2');
+                $datos_alta['fecha_nacimiento'] = Campo::val('fecha_nacimiento');
+                $datos_alta['email']            = Campo::val('email');
+                $exito = true;
+                $boton_enviar = false;              
+                $usuario->insertar($datos_alta);
+                Formulario::disabled(" disabled=\"disabled\" ");
+            }
+        }
+
+        Campo::val('paso', 1);
+
+        return Formulario::pintar('/usuarios/'.Campo::val('oper'), $boton_enviar, $exito);
     }
     static function listado()
     {
