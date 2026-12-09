@@ -41,7 +41,7 @@ class UsuarioControlador
     {
         $paso               = new Hidden(['nombre' => 'paso']);
         $identificador      = new Hidden(['nombre' => 'id']);
-        $nombre             = new Text(['nombre'=>'nombre']);
+        $nombre             = new Text(['nombre'=>'nombre', 'minimo' => 3]);
         $apellido1          = new Text(['nombre'=>'apellido1']);
         $apellido2          = new Text(['nombre'=>'apellido2']);
         $email              = new Email(['nombre'=>'email']);
