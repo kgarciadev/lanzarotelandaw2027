@@ -20,3 +20,4 @@ alta_usuario:Alta de usuario
 anterior:Anterior
 siguiente:Siguiente
 valor_obligatorio: El valor es obligatorio
+observaciones:Observaciones
