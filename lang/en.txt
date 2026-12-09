@@ -15,3 +15,5 @@ email:E-mail
 alta_usuario:User Registration
 anterior:Previous
 siguiente:Next
+dni:ID number
+placeholder_dni:12345678Z

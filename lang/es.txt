@@ -20,3 +20,5 @@ alta_usuario:Alta de usuario
 anterior:Anterior
 siguiente:Siguiente
 valor_obligatorio: El valor es obligatorio
+dni:DNI
+placeholder_dni:12345678Z
