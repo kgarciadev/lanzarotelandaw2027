@@ -26,6 +26,7 @@ spl_autoload_register(function ($class_name) {
         case 'Date':
         case 'Email':
         case 'Text':
+        case 'Checkbox':
             $subdirectorio = '';
         break;
 
