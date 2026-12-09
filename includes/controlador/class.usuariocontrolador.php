@@ -182,11 +182,35 @@ class UsuarioControlador
         $islas   = $isla->opciones();
 
 
-        $datos_usuarios = $usuario->listado([
+        $consulta = [
             'limit'  => TOTAL_PAGINAS_LISTADO
             ,'offset' => Campo::val('pagina') * TOTAL_PAGINAS_LISTADO
+        ];
 
-        ]);
+        // Filtro exacto por isla (Select)
+        if (Campo::val('filtro_isla'))
+            $consulta['where'] = ['isla_id' => Campo::val('filtro_isla')];
+
+        // Búsqueda parcial por nombre (LIKE)
+        if (Campo::val('buscar'))
+            $consulta['like'] = ['nombre' => Campo::val('buscar')];
+
+        // Orden: SOLO columnas permitidas (lista blanca)
+        $columnas_orden = ['id', 'nombre', 'apellido1', 'fecha_nacimiento', 'email'];
+        if (in_array(Campo::val('orden'), $columnas_orden))
+            $consulta['order'] = Campo::val('orden');
+
+        $datos_usuarios = $usuario->listado($consulta);
+
+        // Se añade a los enlaces de paginación para no perder filtro, búsqueda y orden
+        $parametros = '?filtro_isla='. Campo::val('filtro_isla') .'&buscar='. Campo::val('buscar') .'&orden='. Campo::val('orden');
+
+        $html_islas = '<option value="">'. Idioma::lit('seleccione') .'</option>';
+        foreach ($islas as $id => $nombre_isla)
+        {
+            $selected = (Campo::val('filtro_isla') == $id) ? ' selected="selected" ' : '';
+            $html_islas .= "<option value=\"{$id}\" {$selected}>{$nombre_isla}</option>";
+        }
 
         $registros       = $datos_usuarios['registros'];
         $total_registros = $datos_usuarios['total_registros'];
@@ -198,16 +222,22 @@ class UsuarioControlador
                 ". Idioma::lit('alta_usuario') ." <i class=\"bi bi-plus-lg\"></i>
             </a>
             
+            <form method=\"GET\" action=\"/usuarios/listado/0\" class=\"d-flex gap-2 mt-4\">
+                <input type=\"text\" name=\"buscar\" value=\"". Campo::val('buscar') ."\" placeholder=\"". Idioma::lit('buscar') ."\" class=\"form-control\">
+                <select name=\"filtro_isla\" class=\"form-select\">{$html_islas}</select>
+                <input type=\"submit\" value=\"". Idioma::lit('filtrar') ."\" class=\"btn-solid theme-primary\">
+            </form>
+
             <table style=\"margin-top:15px\" class=\"table\">
                 <thead>
                     <tr>
                         <th scope=\"col\">#</th>
                         <th scope=\"col\">ID</th>
-                        <th scope=\"col\">". Idioma::lit('nombre') ."</th>
+                        <th scope=\"col\"><a href=\"/usuarios/listado/0?orden=nombre\">". Idioma::lit('nombre') ."</a></th>
                         <th scope=\"col\">". Idioma::lit('apellido1') ."</th>
                         <th scope=\"col\">". Idioma::lit('apellido2') ."</th>
                         <th scope=\"col\">". Idioma::lit('fecha_nacimiento') ."</th>
-                        <th scope=\"col\">". Idioma::lit('email') ."</th>
+                        <th scope=\"col\"><a href=\"/usuarios/listado/0?orden=email\">". Idioma::lit('email') ."</a></th>
                         <th scope=\"col\">". Idioma::lit('isla_id') ."</th>
                     </tr>
                 </thead>
@@ -244,7 +274,7 @@ class UsuarioControlador
         $url_anterior = '';
         if (Campo::val('pagina') != "0")
         {   $pagina_anterior = Campo::val('pagina') - 1;
-            $url_anterior = "<li class=\"page-item\"><a class=\"page-link\" href=\"/usuarios/listado/{$pagina_anterior}\">".Idioma::lit('anterior')."</a></li>";
+            $url_anterior = "<li class=\"page-item\"><a class=\"page-link\" href=\"/usuarios/listado/{$pagina_anterior}{$parametros}\">".Idioma::lit('anterior')."</a></li>";
         }
 
 
@@ -254,7 +284,7 @@ class UsuarioControlador
         if($total_registros > ((Campo::val('pagina') + 1) * TOTAL_PAGINAS_LISTADO))
         {
             $pagina_siguiente = Campo::val('pagina') + 1;
-            $url_siguiente = "<li class=\"page-item\"><a class=\"page-link\" href=\"/usuarios/listado/{$pagina_siguiente}\">".Idioma::lit('siguiente')."</a></li>";
+            $url_siguiente = "<li class=\"page-item\"><a class=\"page-link\" href=\"/usuarios/listado/{$pagina_siguiente}{$parametros}\">".Idioma::lit('siguiente')."</a></li>";
         }
 
 

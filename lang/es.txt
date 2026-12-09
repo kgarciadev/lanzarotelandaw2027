@@ -22,3 +22,5 @@ siguiente:Siguiente
 valor_obligatorio: El valor es obligatorio
 seleccione:Selecciona una opción
 isla_id:Isla
+buscar:Buscar por nombre
+filtrar:Filtrar

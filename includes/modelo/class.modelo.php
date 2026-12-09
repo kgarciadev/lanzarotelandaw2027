@@ -155,6 +155,16 @@ class Modelo
             }
         }
 
+        if(!empty($consulta['like']))
+        {
+            foreach($consulta['like'] as $clave => $valor)
+            {
+                $where .= " AND {$clave} LIKE '%{$valor}%' ";
+            }
+        }
+
+        $order = empty($consulta['order']) ? '' : "ORDER BY {$consulta['order']}";
+
         $query = new Query("
             SELECT COUNT(*) AS total_registros
             FROM {$this->tabla}
@@ -170,6 +180,7 @@ class Modelo
             SELECT {$select}
             FROM {$this->tabla}
             WHERE 1 = 1 {$where}
+            {$order}
             {$limit}
             {$offset}
         ");

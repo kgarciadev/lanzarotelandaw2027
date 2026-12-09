@@ -17,3 +17,5 @@ anterior:Previous
 siguiente:Next
 seleccione:Select an option
 isla_id:Island
+buscar:Search by name
+filtrar:Filter
