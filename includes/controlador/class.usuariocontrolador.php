@@ -46,6 +46,7 @@ class UsuarioControlador
         $apellido2          = new Text(['nombre'=>'apellido2']);
         $email              = new Email(['nombre'=>'email']);
         $fecha_nacimiento   = new Date(['nombre'=>'fecha_nacimiento']);
+        $edad               = new Number(['nombre' => 'edad', 'minimo' => 18, 'maximo' => 99]);
 
         Formulario::cargar_elemento($paso);
         Formulario::cargar_elemento($identificador);
@@ -54,6 +55,7 @@ class UsuarioControlador
         Formulario::cargar_elemento($apellido2);
         Formulario::cargar_elemento($email);
         Formulario::cargar_elemento($fecha_nacimiento);
+        Formulario::cargar_elemento($edad);
     }
 
     static function cons()
@@ -99,6 +101,7 @@ class UsuarioControlador
                 $datos_modificar['apellido2']        = Campo::val('apellido2');
                 $datos_modificar['fecha_nacimiento'] = Campo::val('fecha_nacimiento');
                 $datos_modificar['email']            = Campo::val('email');
+                $datos_modificar['edad']             = Campo::val('edad');
                 $exito = true;
                 $boton_enviar = false;              
                 $usuario->modificar($datos_modificar, Campo::val('id'));
@@ -156,6 +159,7 @@ class UsuarioControlador
                 $datos_alta['apellido2']        = Campo::val('apellido2');
                 $datos_alta['fecha_nacimiento'] = Campo::val('fecha_nacimiento');
                 $datos_alta['email']            = Campo::val('email');
+                $datos_alta['edad']             = Campo::val('edad');
                 $exito = true;
                 $boton_enviar = false;              
                 $usuario->insertar($datos_alta);
@@ -200,6 +204,7 @@ class UsuarioControlador
                         <th scope=\"col\">". Idioma::lit('apellido2') ."</th>
                         <th scope=\"col\">". Idioma::lit('fecha_nacimiento') ."</th>
                         <th scope=\"col\">". Idioma::lit('email') ."</th>
+                        <th scope=\"col\">". Idioma::lit('edad') ."</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -224,6 +229,7 @@ class UsuarioControlador
                     <td>".$registro['apellido2']."</td>
                     <td>".formato_DDMMAAAA($registro['fecha_nacimiento'])."</td>
                     <td>".$registro['email']."</td>
+                    <td>".$registro['edad']."</td>
                 </tr>
             
             

@@ -15,3 +15,5 @@ email:E-mail
 alta_usuario:User Registration
 anterior:Previous
 siguiente:Next
+edad:Age
+placeholder_edad:Enter your age

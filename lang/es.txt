@@ -20,3 +20,5 @@ alta_usuario:Alta de usuario
 anterior:Anterior
 siguiente:Siguiente
 valor_obligatorio: El valor es obligatorio
+edad:Edad
+placeholder_edad:Introduce tu edad
