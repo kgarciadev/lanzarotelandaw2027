@@ -20,3 +20,5 @@ alta_usuario:Alta de usuario
 anterior:Anterior
 siguiente:Siguiente
 valor_obligatorio: El valor es obligatorio
+seleccione:Selecciona una opción
+provincia:Provincia

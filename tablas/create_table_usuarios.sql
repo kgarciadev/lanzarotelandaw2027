@@ -45,3 +45,5 @@ INSERT INTO usuarios(nombre, apellido1, apellido2, fecha_nacimiento, email) VALU
 ('Claudia', 'Castro', 'Gil', '2001-09-22', 'claudia.castro@gmail.com'),
 ('Álvaro', 'Ortega', 'Serrano', '1996-12-15', 'alvaro.ortega@gmail.com'),
 ('Isabel', 'Ramos', 'Molina', '1999-08-31', 'isabel.ramos@gmail.com');
+
+ALTER TABLE usuarios ADD provincia VARCHAR(2);
