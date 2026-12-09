@@ -45,7 +45,7 @@ class UsuarioControlador
         $apellido1          = new Text(['nombre'=>'apellido1']);
         $apellido2          = new Text(['nombre'=>'apellido2']);
         $email              = new Email(['nombre'=>'email']);
-        $fecha_nacimiento   = new Date(['nombre'=>'fecha_nacimiento']);
+        $fecha_nacimiento   = new Date(['nombre'=>'fecha_nacimiento', 'edad_minima' => 18]);
 
         Formulario::cargar_elemento($paso);
         Formulario::cargar_elemento($identificador);
