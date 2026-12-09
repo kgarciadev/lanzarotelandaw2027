@@ -15,3 +15,5 @@ email:E-mail
 alta_usuario:User Registration
 anterior:Previous
 siguiente:Next
+seleccione:Select an option
+isla_id:Island
