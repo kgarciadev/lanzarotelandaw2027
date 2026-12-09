@@ -41,6 +41,12 @@ class Template{
 
             break;
 
+            case 'productos':
+
+                $contenido = ProductoControlador::pintar();
+
+            break;
+
             default:
 
 
@@ -74,6 +80,7 @@ class Template{
             ]).
                 $template->render('nav',[
                     'usuarios'      => Idioma::lit('usuarios')
+                    ,'productos'    => Idioma::lit('productos')
             ])
         
         ;

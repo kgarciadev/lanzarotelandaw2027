@@ -20,3 +20,9 @@ alta_usuario:Alta de usuario
 anterior:Anterior
 siguiente:Siguiente
 valor_obligatorio: El valor es obligatorio
+productos:Productos
+alta_producto:Alta de producto
+precio:Precio
+placeholder_precio:Precio en euros
+stock:Stock
+placeholder_stock:Unidades disponibles

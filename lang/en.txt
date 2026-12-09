@@ -15,3 +15,9 @@ email:E-mail
 alta_usuario:User Registration
 anterior:Previous
 siguiente:Next
+productos:Products
+alta_producto:New product
+precio:Price
+placeholder_precio:Price in euros
+stock:Stock
+placeholder_stock:Units available

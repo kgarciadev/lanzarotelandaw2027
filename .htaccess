@@ -6,6 +6,10 @@ RewriteRule ^usuarios/([^/]+)/([0-9]+)/?$ index.php?seccion=usuarios&oper=$1&pag
 
 RewriteRule ^usuarios/([^/]+)/?$ index.php?seccion=usuarios&oper=$1 [L]
 
+RewriteRule ^productos/([^/]+)/([0-9]+)/?$ index.php?seccion=productos&oper=$1&pagina=$2&id=$2 [L]
+
+RewriteRule ^productos/([^/]+)/?$ index.php?seccion=productos&oper=$1 [L]
+
 #RewriteRule ^producto/([0-9]+)$ index.php?seccion=producto&id=$1 [L]
 
 

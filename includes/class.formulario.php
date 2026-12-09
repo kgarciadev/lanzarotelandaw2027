@@ -7,6 +7,7 @@ class Formulario
     static $numero_errores = 0;
 
     static $cabecera = '';
+    static $entidad  = 'usuario';
 
     static function cargar_elemento($elemento)
     {
@@ -75,7 +76,7 @@ class Formulario
         $html_boton_alta = '';
 
         if($boton_enviar)
-            $html_boton_alta = "<input type=\"submit\" class=\"theme-primary btn-solid btn-styled\" value=\"". OPERACION ." de usuario\" />";
+            $html_boton_alta = "<input type=\"submit\" class=\"theme-primary btn-solid btn-styled\" value=\"". OPERACION ." de ". self::$entidad ."\" />";
 
 
         return self::$cabecera . "
